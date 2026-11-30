@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boss, Bungkus! beta</title>
-<meta name="description" content="Run a Malaysian roadside stall: pull teh tarik, flip roti canai, bungkus nasi lemak. Join the free beta on iPhone.">
+<meta name="description" content="Run a Malaysian roadside stall: pull teh tarik, flip roti canai, bungkus nasi lemak. Join the free beta on iPhone, or sign up for Android.">
 <meta property="og:title" content="Boss, Bungkus! beta">
 <meta property="og:description" content="Pull teh tarik, flip roti canai, bungkus nasi lemak. Join the free beta.">
 <meta property="og:image" content="https://chengboonrong.github.io/boss-bungkus/img/og.jpg">
@@ -26,15 +26,50 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .shots img{flex:0 0 auto;width:min(15rem,62vw);height:auto;aspect-ratio:9/16;border-radius:1rem;border:3px solid var(--text);scroll-snap-align:center}
 @media (min-width:52rem){.shots{justify-content:center;overflow:visible}}
 h2{font-size:1.4rem;line-height:1.25;margin:2.5rem 0 .75rem}
-.join{display:grid;gap:1rem}
-@media (min-width:44rem){.join{grid-template-columns:1fr 1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.25rem}
-.card h3{margin:0 0 .5rem;font-size:1.15rem}
+.join{max-width:34rem}
 .card ol{margin:.5rem 0 1rem;padding-left:1.25rem}
-.btn{display:inline-block;background:var(--brand);color:var(--onbrand);font-weight:700;text-decoration:none;padding:.8rem 1.2rem;border-radius:.75rem;min-height:44px}
+.seg{border:0;padding:0;margin:0 0 1rem;min-width:0}
+.seg legend{font-weight:700;padding:0;margin-bottom:.5rem}
+.track{display:grid;grid-template-columns:1fr 1fr;background:var(--line);border-radius:.85rem;padding:.25rem}
+.seg input{position:absolute;opacity:0}
+.seg label{text-align:center;padding:.7rem;border-radius:.65rem;font-weight:600;cursor:pointer;color:var(--muted)}
+.seg input:checked+label{background:var(--card);color:var(--text);box-shadow:0 1px 3px #0003}
+.seg input:focus-visible+label{outline:3px solid var(--text);outline-offset:2px}
+form label{display:block;font-weight:600;margin:1rem 0 .35rem}
+.opt{font-weight:400;color:var(--muted)}
+form input{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:.75rem;padding:.75rem .9rem;min-height:48px}
+form input:focus{outline:3px solid var(--brand);outline-offset:1px}
+.hp{position:absolute;left:-9999px}
+.err{color:#c0392b;min-height:1.2em;margin:.5rem 0}
+@media (prefers-color-scheme:dark){.err{color:#ff8a7a}}
+form .btn{width:100%;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn{display:inline-block;background:var(--brand);color:var(--onbrand);font-weight:700;text-decoration:none;padding:.8rem 1.2rem;border-radius:.75rem;min-height:48px}
+.btn:disabled{opacity:.6}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--text);outline-offset:3px}
-.soon{color:var(--muted)}
+.small{font-size:.92rem;color:var(--muted)}
+.done{background:var(--bg);border-radius:.75rem;padding:1rem}
 a{color:var(--brand)}
+.badges{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+.badge{display:flex;align-items:center;gap:.7rem;text-align:left;text-decoration:none;font:inherit;cursor:pointer;border-radius:.9rem;padding:.6rem 1.1rem .6rem .8rem;min-height:60px;min-width:15rem}
+.badge small{display:block;font-size:.8rem;line-height:1.2;opacity:.9}
+.badge b{display:block;font-size:1.2rem;line-height:1.25}
+.badge.ios{background:#000;color:#fff;border:2px solid #a6a6a6}
+.badge.ios svg{width:2rem;height:2rem;flex:none}
+.badge.android{background:var(--brand);color:var(--onbrand);border:2px solid var(--brand)}
+.tile{background:#fff;border-radius:.6rem;width:2.6rem;height:2.6rem;display:grid;place-items:center;flex:none}
+.tile svg{width:2rem;height:2rem}
+.badge:hover{filter:brightness(1.08)}
+.badge:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+dialog{border:0;padding:0;background:transparent;color:inherit;width:min(34rem,100vw);max-width:100vw;max-height:92dvh;margin:auto auto 0}
+@media (min-width:44rem){dialog{margin:auto}}
+dialog::backdrop{background:#0008}
+dialog .card{border-radius:1.25rem 1.25rem 0 0;max-height:92dvh;overflow:auto}
+@media (min-width:44rem){dialog .card{border-radius:1.25rem}}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.sheet-head h2{margin:0}
+.x{background:none;border:0;color:var(--muted);font-size:2rem;line-height:1;width:48px;height:48px;cursor:pointer;border-radius:50%}
+.x:focus-visible{outline:3px solid var(--text)}
 footer{margin-top:3rem;color:var(--muted);font-size:.95rem}
 </style>
 </head>
@@ -44,6 +79,15 @@ footer{margin-top:3rem;color:var(--muted);font-size:.95rem}
 <h1>Boss, Bungkus!</h1>
 <img src="img/logo.webp" width="600" height="559" alt="Boss, Bungkus! logo: a tied plastic bag of teh tarik and a nasi lemak parcel">
 <p class="lede">Run your own Malaysian roadside stall. Pull teh tarik, tie it <i>ikat tepi</i>, flip roti canai and pack nasi lemak before the queue loses patience. Rain, honking cars and Uncle Muthu's banjir orders included.</p>
+<div class="badges">
+<a class="badge ios" href="https://testflight.apple.com/join/1nere2XX">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="10" y="4" width="4" height="1.4" rx=".7" fill="currentColor"/></svg>
+<span><small>Free beta on iPhone</small><b>Join on TestFlight</b></span></a>
+<button class="badge android" type="button" id="open-android">
+<span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 10.6 6.6 8M15.8 10.6 17.4 8" stroke="#3ddc84" stroke-width="1.3" stroke-linecap="round"/><path d="M5 17.5a7 7 0 0 1 14 0z" fill="#3ddc84"/><circle cx="9.3" cy="14.3" r=".9" fill="#fff"/><circle cx="14.7" cy="14.3" r=".9" fill="#fff"/></svg></span>
+<span><small>Coming to Android</small><b>Get early access</b></span></button>
+</div>
+<p class="small">Play a few days at the stall and tell me what felt too hard, too easy or broken.</p>
 </header>
 
 <div class="shots" aria-label="Screenshots">
@@ -52,27 +96,81 @@ footer{margin-top:3rem;color:var(--muted);font-size:.95rem}
 <img src="img/shot3.webp" width="540" height="960" loading="lazy" alt="Day 5: rain starts and three customers wait for roti">
 </div>
 
-<h2>Join the free beta</h2>
-<p>The game is still being tested. Play a few days at the stall and tell me what felt too hard, too easy or broken.</p>
-<div class="join">
-<section class="card">
-<h3>iPhone and iPad</h3>
+<dialog id="join" aria-labelledby="join-title">
+<section class="card join">
+<div class="sheet-head"><h2 id="join-title">Join the free beta</h2><button type="button" class="x" id="close-join" aria-label="Close">×</button></div>
+<fieldset class="seg">
+<legend>Your phone</legend>
+<div class="track">
+<input type="radio" name="phone" id="p-ios" value="ios" checked><label for="p-ios">iPhone</label>
+<input type="radio" name="phone" id="p-android" value="android"><label for="p-android">Android</label>
+</div>
+</fieldset>
+
+<div id="ios-panel">
+<p>The iPhone beta is open now through Apple's TestFlight app.</p>
 <ol>
 <li>Install <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> from the App Store.</li>
 <li>Open the invite on your iPhone and tap <b>Accept</b>, then <b>Install</b>.</li>
 </ol>
 <a class="btn" href="https://testflight.apple.com/join/1nere2XX">Join on TestFlight</a>
-<p>To send feedback, take a screenshot in the game and tap <b>Share Beta Feedback</b>.</p>
-</section>
-<section class="card">
-<h3>Android</h3>
-<p class="soon">The Google Play test opens soon. Check this page again in a few days.</p>
-</section>
+<p class="small">To send feedback, take a screenshot in the game and tap <b>Share Beta Feedback</b>.</p>
 </div>
+
+<div id="android-panel" hidden>
+<form id="signup" novalidate>
+<p>Leave the Gmail address you use on Google Play and we'll email you an invite when the Android beta opens.</p>
+<label for="email">Gmail address</label>
+<input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+<label for="name">Name <span class="opt">optional</span></label>
+<input id="name" name="name" type="text" autocomplete="given-name" maxlength="60">
+<div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<p id="err" class="err" role="alert"></p>
+<button class="btn" type="submit">Get early access</button>
+<p class="small">Your email is used only for the beta invite and beta news. <a href="privacy.html#beta-signup">Privacy</a></p>
+</form>
+<p id="done" class="done" role="status" hidden tabindex="-1"><b>You're on the list.</b> When the Android beta opens you'll get an email with the link to join. Check your spam folder too.</p>
+</div>
+</section>
+</dialog>
 
 <footer>
 <p>Made in Malaysia by Chris Cheng. The beta has no ads and nothing to buy. <a href="privacy.html">Privacy</a></p>
+<p class="small">TestFlight is a trademark of Apple Inc. Android is a trademark of Google LLC. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.</p>
 </footer>
 </main>
+<script>
+// Android sign-ups go to a Google Form (responses land in the owner's Google account).
+const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSebdybzwj-pVGP6uwo9cwQSoFMSz_Lf6Yt3O77xWliHzUe4qw/formResponse";
+const ENTRY = { email: "entry.2048327784", name: "entry.1680568655" };
+const ios = document.getElementById("ios-panel"), android = document.getElementById("android-panel");
+function show(p) { ios.hidden = p !== "ios"; android.hidden = p !== "android"; }
+document.querySelectorAll('input[name=phone]').forEach(r => r.addEventListener("change", () => show(r.value)));
+const dlg = document.getElementById("join");
+document.getElementById("open-android").addEventListener("click", () => { document.getElementById("p-android").checked = true; show("android"); dlg.showModal(); });
+document.getElementById("close-join").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+const f = document.getElementById("signup"), err = document.getElementById("err");
+f.addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = f.elements.email.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "Enter a valid email address."; f.elements.email.focus(); return; }
+  err.textContent = "";
+  if (f.elements.website.value) return; // bot filled the hidden field
+  const btn = f.querySelector("button"); btn.disabled = true; btn.textContent = "Sending…";
+  const body = new FormData();
+  body.append(ENTRY.email, email);
+  body.append(ENTRY.name, f.elements.name.value.trim());
+  try {
+    // ponytail: no-cors hides the response, so a Google-side rejection looks like success. Fine for a beta list.
+    await fetch(FORM, { method: "POST", mode: "no-cors", body });
+    f.hidden = true; const d = document.getElementById("done"); d.hidden = false; d.focus();
+  } catch {
+    err.textContent = "Couldn't send. Check your connection and try again.";
+    btn.disabled = false; btn.textContent = "Get early access";
+  }
+});
+</script>
 </body>
 </html>
