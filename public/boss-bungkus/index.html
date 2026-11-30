@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boss, Bungkus! beta</title>
+<meta name="description" content="Run a Malaysian roadside stall: pull teh tarik, flip roti canai, bungkus nasi lemak. Join the free beta on iPhone.">
+<meta property="og:title" content="Boss, Bungkus! beta">
+<meta property="og:description" content="Pull teh tarik, flip roti canai, bungkus nasi lemak. Join the free beta.">
+<meta property="og:image" content="https://chengboonrong.github.io/boss-bungkus/img/og.jpg">
+<meta property="og:url" content="https://chengboonrong.github.io/boss-bungkus/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" href="img/icon-180.png">
+<style>
+:root{color-scheme:light dark;--bg:#f5ecd7;--card:#fffaf0;--text:#3a251b;--muted:#6b5446;--brand:#a8452e;--onbrand:#fff;--line:#e3d4b5}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1714;--card:#28201b;--text:#efe6d2;--muted:#bfae98;--brand:#f4b942;--onbrand:#2a1a10;--line:#3d3129}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.6 system-ui,sans-serif}
+main{max-width:58rem;margin:0 auto;padding:2rem 1rem 4rem}
+.hero{display:grid;gap:1.5rem;align-items:center;text-align:center}
+.hero img{width:min(18rem,70vw);height:auto;margin:0 auto}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lede{font-size:1.2rem;max-width:34rem;margin:0 auto}
+.shots{display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem 0 1rem;margin:2rem 0 1rem}
+.shots img{flex:0 0 auto;width:min(15rem,62vw);height:auto;aspect-ratio:9/16;border-radius:1rem;border:3px solid var(--text);scroll-snap-align:center}
+@media (min-width:52rem){.shots{justify-content:center;overflow:visible}}
+h2{font-size:1.4rem;line-height:1.25;margin:2.5rem 0 .75rem}
+.join{display:grid;gap:1rem}
+@media (min-width:44rem){.join{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.25rem}
+.card h3{margin:0 0 .5rem;font-size:1.15rem}
+.card ol{margin:.5rem 0 1rem;padding-left:1.25rem}
+.btn{display:inline-block;background:var(--brand);color:var(--onbrand);font-weight:700;text-decoration:none;padding:.8rem 1.2rem;border-radius:.75rem;min-height:44px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.soon{color:var(--muted)}
+a{color:var(--brand)}
+footer{margin-top:3rem;color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<h1>Boss, Bungkus!</h1>
+<img src="img/logo.webp" width="600" height="559" alt="Boss, Bungkus! logo: a tied plastic bag of teh tarik and a nasi lemak parcel">
+<p class="lede">Run your own Malaysian roadside stall. Pull teh tarik, tie it <i>ikat tepi</i>, flip roti canai and pack nasi lemak before the queue loses patience. Rain, honking cars and Uncle Muthu's banjir orders included.</p>
+</header>
+
+<div class="shots" aria-label="Screenshots">
+<img src="img/shot1.webp" width="540" height="960" loading="lazy" alt="Day 1: pulling teh tarik for Abang Amir at the drink station">
+<img src="img/shot2.webp" width="540" height="960" loading="lazy" alt="Day 4: a perfect roti canai flip earns RM 0.50 extra">
+<img src="img/shot3.webp" width="540" height="960" loading="lazy" alt="Day 5: rain starts and three customers wait for roti">
+</div>
+
+<h2>Join the free beta</h2>
+<p>The game is still being tested. Play a few days at the stall and tell me what felt too hard, too easy or broken.</p>
+<div class="join">
+<section class="card">
+<h3>iPhone and iPad</h3>
+<ol>
+<li>Install <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> from the App Store.</li>
+<li>Open the invite on your iPhone and tap <b>Accept</b>, then <b>Install</b>.</li>
+</ol>
+<a class="btn" href="https://testflight.apple.com/join/1nere2XX">Join on TestFlight</a>
+<p>To send feedback, take a screenshot in the game and tap <b>Share Beta Feedback</b>.</p>
+</section>
+<section class="card">
+<h3>Android</h3>
+<p class="soon">The Google Play test opens soon. Check this page again in a few days.</p>
+</section>
+</div>
+
+<footer>
+<p>Made in Malaysia by Chris Cheng. The beta has no ads and nothing to buy. <a href="privacy.html">Privacy</a></p>
+</footer>
+</main>
+</body>
+</html>
