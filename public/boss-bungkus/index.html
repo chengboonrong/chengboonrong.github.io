@@ -22,6 +22,7 @@ main{max-width:58rem;margin:0 auto;padding:2rem 1rem 4rem}
 .hero img{width:min(18rem,70vw);height:auto;margin:0 auto}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .lede{font-size:1.2rem;max-width:34rem;margin:0 auto}
+.trailer{display:block;width:min(20rem,80vw);height:auto;aspect-ratio:9/16;margin:2rem auto 0;border-radius:1rem;border:3px solid var(--text);background:#000}
 .shots{display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem 0 1rem;margin:2rem 0 1rem}
 .shots img{flex:0 0 auto;width:min(15rem,62vw);height:auto;aspect-ratio:9/16;border-radius:1rem;border:3px solid var(--text);scroll-snap-align:center}
 @media (min-width:52rem){.shots{justify-content:center;overflow:visible}}
@@ -89,6 +90,11 @@ footer{margin-top:3rem;color:var(--muted);font-size:.95rem}
 </div>
 <p class="small">Play a few days at the stall and tell me what felt too hard, too easy or broken.</p>
 </header>
+
+<video class="trailer" controls playsinline preload="none" poster="img/trailer-poster.jpg" width="720" height="1280" aria-label="Boss, Bungkus! trailer, 66 seconds, with music">
+<source src="img/trailer.mp4" type="video/mp4">
+<a href="img/trailer.mp4">Watch the trailer</a>
+</video>
 
 <div class="shots" aria-label="Screenshots">
 <img src="img/shot1.webp" width="540" height="960" loading="lazy" alt="Day 1: pulling teh tarik for Abang Amir at the drink station">
