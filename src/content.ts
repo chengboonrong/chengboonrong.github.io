@@ -182,7 +182,7 @@ export const projects: Project[] = [
     live: { label: 'Play KL Rush', href: 'https://kl-rush.vercel.app' },
     repo: { label: 'Public preview repo', href: 'https://github.com/chengboonrong/kl-rush-preview' },
     overview:
-      'KL Rush is a free open-world game of Kuala Lumpur that runs in a browser, with 22 story missions, traffic, police chases, trains, side jobs, day and night, and tropical rain. It also ships as a desktop app for Windows, macOS and Linux. The game source is private; the preview repo holds the release notes and feedback.',
+      'KL Rush is a free open-world game that starts in Kuala Lumpur, with story missions, traffic, police chases, side jobs, and tropical rain. The 0.12.6 beta includes road, ETS train and express bus connections to northern Malaysia, plus ferry and flight routes to Langkawi. Alor Setar’s railway station was rebuilt from photos. It runs in browsers and as a desktop app for Windows, macOS and Linux. The public preview repository hosts release notes and feedback.',
     approach: [
       'Rules and state machines live in pure modules with no DOM and no Three.js, so plain Node tests can run them.',
       'Optional features load through dynamic imports behind flags, and each import has a reviewed size cap in CI.',
@@ -419,6 +419,102 @@ export const projects: Project[] = [
       'It does not watch temperature, and it conflicts with other tools that change disablesleep.',
     ],
     gallery: [],
+  },
+  {
+    slug: 'agentpulse',
+    index: '06',
+    name: 'AgentPulse',
+    kind: 'Native macOS developer tool',
+    year: '2026',
+    summary: 'A native Mac app for tracking AI coding sessions, token usage, estimated cost and resource use as agents work.',
+    cover: { src: m('agentpulse-overview.webp'), alt: 'AgentPulse dashboard showing coding sessions, their activity, token counts and estimated costs', w: 2240, h: 1440 },
+    live: { label: 'Get AgentPulse', href: 'https://agentpulse.snitco.com/' },
+    repo: { label: 'GitHub repository', href: 'https://github.com/chengboonrong/agentpulse' },
+    overview:
+      'AgentPulse reads local AI coding session logs and shows which sessions are working, idle or waiting for input. Animated pixel cats reflect session activity. The app combines token and cost history with CPU and memory figures where those measurements are available.',
+    approach: [
+      'Agent-specific adapters turn different session log formats into a common set of telemetry events.',
+      'A local SQLite database keeps session history for usage charts and breakdowns by model or project.',
+      'The Mac dashboard, menu bar and desktop widgets show session activity at different levels of detail.',
+    ],
+    flow: {
+      title: 'From session log to dashboard',
+      steps: ['Read local session logs', 'Normalize agent events', 'Deduplicate usage records', 'Store history in SQLite', 'Show activity and usage'],
+    },
+    stack: ['Rust', 'GPUI', 'SQLite', 'Swift', 'WidgetKit', 'Sparkle'],
+    challenges: [
+      {
+        title: 'Counting streamed replies once',
+        problem: 'Gemini CLI can write the same reply as it streams text, token counts and tool results.',
+        solution: 'The Gemini adapter identifies events by message ID and deduplicates them during ingestion and storage. It adds subagent usage to the parent session.',
+      },
+      {
+        title: 'Showing what the telemetry supports',
+        problem: 'Agents expose different metrics, and a token-based cost estimate can differ from a provider bill.',
+        solution: 'The app labels estimated costs and shows metrics where available. For Gemini CLI, it shows token counts and infers activity from how recently the log changed.',
+      },
+    ],
+    outcome: 'Version 0.0.12 is available for Apple silicon Macs through Homebrew and GitHub Releases. It adds Gemini CLI support, reads compressed Codex session history and breaks down usage by model or project.',
+    gallery: [
+      { src: m('agentpulse-session-detail.webp'), alt: 'AgentPulse session detail showing a context-size chart and running estimated cost', w: 2240, h: 1440, caption: 'Context size per request and estimated cost for one session.' },
+    ],
+  },
+  {
+    slug: 'ringgit-radar',
+    index: '07',
+    name: 'Ringgit Radar',
+    kind: 'Price-tracking web app',
+    year: '2026',
+    summary: 'An unofficial Malaysian Nintendo eShop tracker with prices in MYR, sale deadlines, price history and a saved wish list.',
+    cover: { src: m('ringgit-radar-desktop.jpg'), alt: 'Ringgit Radar on desktop showing sale filters and a grid of Nintendo eShop offers in ringgit', w: 1440, h: 900 },
+    live: { label: 'Open Ringgit Radar', href: 'https://ringgitradar.snitco.com/' },
+    repo: { label: 'GitHub repository', href: 'https://github.com/chengboonrong/ringgit-radar' },
+    overview:
+      'Ringgit Radar tracks Malaysian Nintendo eShop prices. Shoppers can see what is on sale, when offers end and the lowest price recorded since tracking began. The Flutter web app stores the wish list on the device.',
+    approach: [
+      'A Go collector records eShop prices in PostgreSQL, and a read API serves the catalog and price history to the Flutter web app.',
+      'A Raspberry Pi runs the nightly collection separately from the public app and API.',
+      'The web app supports English, Bahasa Melayu and Simplified Chinese.',
+    ],
+    flow: {
+      title: 'From eShop price to history chart',
+      steps: ['Collect Malaysian eShop prices', 'Record prices in PostgreSQL', 'Serve the read API', 'Render offers and history in Flutter'],
+    },
+    stack: ['Go', 'PostgreSQL', 'Supabase', 'Flutter Web', 'Vercel', 'Raspberry Pi'],
+    challenges: [
+      {
+        title: 'Giving the nightly sweep time to finish',
+        problem: 'A full sweep can exceed the public hosting time limit. A throttled Raspberry Pi also exceeded the collector’s previous 30-minute limit.',
+        solution: 'The Pi runs collection outside the web request path. Its systemd service now allows up to 60 minutes for the nightly sweep.',
+      },
+      {
+        title: 'Moving a wish list across domains',
+        problem: 'The wish list lives in browser storage tied to the old address.',
+        solution: 'The web migration carries saved wish lists and settings from the old address to the new one.',
+      },
+    ],
+    outcome: 'Live at ringgitradar.snitco.com as a web-only app, with price history, sale rankings and a device-local wish list.',
+    gallery: [
+      { src: m('ringgit-radar-phone.webp'), alt: 'Ringgit Radar on a phone showing a price drop, the sale deadline and the wish list button', w: 780, h: 1688, caption: 'A game’s price history, sale deadline and lowest recorded price.' },
+    ],
+  },
+]
+
+export const recentReleases = [
+  {
+    name: 'Boss, Bungkus!',
+    summary: 'A Malaysian roadside-stall game with a new trailer, an iPhone TestFlight beta and Android early-access sign-ups.',
+    link: { label: 'Visit the beta page', href: '/boss-bungkus/' },
+  },
+  {
+    name: '11:47PM',
+    summary: 'A first-person psychological horror game built in Godot for GitHub Game Off 2026, with a downloadable preview.',
+    link: { label: 'View the GitHub release', href: 'https://github.com/chengboonrong/the-condo/releases/tag/v0.6.0' },
+  },
+  {
+    name: 'FotoFree',
+    summary: 'An iPhone and iPad photo cleaner that lets you review a small batch at a time. Version 1.0 is on the App Store.',
+    link: { label: 'View FotoFree', href: 'https://chengboonrong.github.io/fotofree-site/' },
   },
 ]
 

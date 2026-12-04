@@ -1,6 +1,6 @@
-import { ArrowRight, Check, Copy, GithubLogo, LinkedinLogo } from '@phosphor-icons/react/ssr'
+import { ArrowRight, ArrowUpRight, Check, Copy, GithubLogo, LinkedinLogo } from '@phosphor-icons/react/ssr'
 import { useState } from 'react'
-import { about, experience, expertise, lidAwakeSource, projects, site, type Project } from './content'
+import { about, experience, expertise, lidAwakeSource, projects, recentReleases, site, type Project } from './content'
 import { byCompany, ICON, Img, pillPrimary, pillSecondary, useMotion } from './ui'
 
 const [headA, headB] = site.headline.split(/ (?=\S+$)/)
@@ -169,12 +169,33 @@ function LidAwake({ p }: { p: Project }) {
   )
 }
 
+function ScreenshotCard({ p }: { p: Project }) {
+  return (
+    <div className="flex h-full flex-col md:grid md:grid-cols-12 md:items-center">
+      <div className={`flex flex-col justify-between gap-8 md:col-span-5 ${textPad}`}>
+        <Numeral p={p} className="text-[clamp(5rem,10vw,10rem)]" />
+        <div className="space-y-4">
+          <Name p={p} className="text-[clamp(3rem,5.8vw,6.4rem)]" />
+          <Kind p={p} />
+          <Summary p={p} />
+          <Go />
+        </div>
+      </div>
+      <div data-vt={p.slug} className="zoom-frame order-first overflow-hidden border-b border-line md:order-none md:col-span-7 md:mr-10 md:border">
+        <Img shot={p.cover!} sizes="(min-width: 768px) 58vw, 100vw" className="w-full" />
+      </div>
+    </div>
+  )
+}
+
 const cards: Record<string, (props: { p: Project }) => React.ReactNode> = {
   'kl-rush': KlRush,
   'bike-taxi': BikeTaxi,
   starlake: Starlake,
   'kiosk-anatomy': Kiosk,
   'lid-awake': LidAwake,
+  agentpulse: ScreenshotCard,
+  'ringgit-radar': ScreenshotCard,
 }
 
 function Work() {
@@ -199,6 +220,20 @@ function Work() {
           )
         })}
       </div>
+      <section aria-labelledby="releases-title" className={`${section} border-t border-line pt-16 md:pt-24`}>
+        <h3 id="releases-title" className="display mb-8 text-[clamp(2.6rem,5.5vw,5.8rem)]">Recent Releases</h3>
+        <ul className="grid gap-px border border-line bg-line md:grid-cols-3">
+          {recentReleases.map(({ name, summary, link }) => (
+            <li key={name} className="flex flex-col bg-raised px-5 py-6 md:p-8">
+              <h4 className="display text-[clamp(2rem,3.4vw,3.6rem)]">{name}</h4>
+              <p className="mt-3 flex-1 leading-relaxed text-ink/85">{summary}</p>
+              <a href={link.href} target="_blank" rel="noopener" className="mt-3 inline-flex min-h-11 w-fit items-center gap-2 text-blue hover:underline">
+                {link.label} <ArrowUpRight size={16} weight={ICON} aria-hidden />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </section>
   )
 }
