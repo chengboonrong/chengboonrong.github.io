@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boss, Bungkus! privacy</title>
-<meta name="description" content="What Boss, Bungkus! stores and sends, including its optional ads and purchase, and how to delete it.">
+<meta name="description" content="What Boss, Bungkus! stores and sends, including its optional ads and purchases and its cloud backup, and how to delete it.">
 <style>
 :root{color-scheme:light dark;--bg:#f5ecd7;--text:#3a251b;--link:#a8452e}
 @media (prefers-color-scheme:dark){:root{--bg:#1c1714;--text:#efe6d2;--link:#f4b942}}
@@ -15,16 +15,25 @@ a{color:var(--link)}
 </head>
 <body>
 <h1>Boss, Bungkus! privacy</h1>
-<p>Boss, Bungkus! is a free game for iPhone and Android about running a Malaysian roadside stall, made by Chris Cheng. You don't need an account to play. The game has one optional reward video a day, which plays only if you tap to watch it, and one optional purchase, the Supporter Pack. Apart from an optional name for the Supporters credits, which stays on your device, it doesn't ask for your name, email, location, contacts, camera, microphone or photos.</p>
+<p>Boss, Bungkus! is a free game for iPhone and Android about running a Malaysian roadside stall, made by Chris Cheng. You don't need an account to play. The game has one optional reward video a day, which plays only if you tap to watch it, and two optional purchases: the Supporter Pack and, while the Christmas season runs, the Christmas Pack. Apart from an optional name for the Supporters credits, which stays on your device, it doesn't ask for your name, email, location, contacts, camera, microphone or photos.</p>
 
 <h2>Data on your device</h2>
-<p>Your progress (days played, stars, in-game money, upgrades, Daily Seed streak, which days' reward videos you have used, whether you own the Supporter Pack, and the name you type for the Supporters credits, if any) and your settings (language, sound, music, haptics, left-handed mode) are saved in a file on your device. They are never uploaded. Uninstalling the game deletes them.</p>
+<p>Your progress (days played, stars, in-game money, upgrades, Daily Seed streak, which days' reward videos you have used, which Christmas Calendar windows you have opened, which packs you own, and the name you type for the Supporters credits, if any) and your settings (language, sound, music, haptics, left-handed mode) are saved in a file on your device. Apart from the cloud backup below, they are never uploaded. Uninstalling the game deletes the file.</p>
+
+<h2 id="cloud-backup">Cloud backup</h2>
+<p>If you are signed in to iCloud on iPhone, or to Google Play Games on Android, the game backs up your progress and settings to your own account, so you can carry on after changing phones. On iPhone the backup goes to the game's private storage in your iCloud. On Android it goes to Play Games Saved Games, which Google keeps in a hidden folder in your Google Drive that only this game can open.</p>
+<p>The backup holds your in-game money, current day, stars, upgrades, which day's reward video you have used, which story scenes and tips you have seen, your Daily Seed results and streak, which Christmas Calendar windows you have opened, and your language, sound, music, haptics and left-handed settings. It doesn't hold the Supporters name, the date you first played or your purchases; the store restores purchases. The developer can't see or read your backup.</p>
+<p>To check that a backup belongs to the account you are signed in to, the game reads your iCloud user record ID or your Play Games player ID and keeps it only on your device. On Android, Play Games also handles your gamer name and avatar, and Google's Play Games software collects its own usage and diagnostic data, under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+<p>To stop backing up, turn off iCloud for the game in your iPhone's settings, or sign out of Play Games. To delete a backup, remove the game's data from your iCloud storage settings, or delete the game's data from your Play Games profile or Google Account.</p>
+
+<h2>Seasonal events</h2>
+<p>To know when seasonal events such as the Christmas Calendar run, the game downloads a small schedule file from GitHub (gist.githubusercontent.com) when it starts, when you return to it, and every 5 minutes while it is open. The download sends nothing about you or your progress. Like any download, GitHub receives connection details such as your IP address in order to send the file, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
 
 <h2>Anonymous gameplay statistics</h2>
 <p>To learn whether players come back and which days are too hard, the game sends short gameplay statistics to <a href="https://telemetrydeck.com">TelemetryDeck</a>, a privacy-focused analytics service. Each statistic contains:</p>
 <ul>
 <li>a random ID the game makes the first time it starts. It is not your device's advertising ID or any other device identifier, and it isn't linked to your name or account;</li>
-<li>what happened: the game was opened or brought back from the background (with how many days since the first start), a day began or ended (with the day number, money earned, stars, customers who walked away and number of drags), a word was looked up in the Kamus, an upgrade was bought with in-game money, a reward video was watched (and whether its reward was given), or the Supporter Pack was bought or restored;</li>
+<li>what happened: the game was opened or brought back from the background (with how many days since the first start), a day or a Daily Seed run began or ended (with the day number, money earned, stars, customers who walked away, number of drags and Daily Seed streak), the Kamus was opened or a word was looked up in it, an upgrade was bought with in-game money, a reward video was watched (and whether its reward was given), a Christmas Calendar window was opened (with its day and whether it was a catch-up), Mall Santa was served or left unserved, the snow peaked during a seasonal day, the Christmas Pack page was viewed, or a pack was bought or restored;</li>
 <li>the game version and whether it is running on iOS or Android.</li>
 </ul>
 <p>The statistics are used only to improve the game. They are not used for advertising, not sold, and not shared with anyone else. TelemetryDeck receives connection details such as your IP address in order to receive the data, and salts and hashes the random ID with a secret before storing it, under <a href="https://telemetrydeck.com/privacy/">its privacy policy</a>. To stop sending statistics, uninstall the game.</p>
@@ -47,7 +56,7 @@ a{color:var(--link)}
 <p>So that the video is ready when you tap, the game loads one ad in the background after it starts. Google therefore receives the data above even if you never watch an ad.</p>
 
 <h2>Purchases</h2>
-<p>The Supporter Pack is a one-time purchase made through the App Store or Google Play. Apple or Google handles the payment; the developer never sees your card or payment details, only that the purchase went through. The game checks with the store which purchases your account owns (for example when you tap Restore Purchases) and saves the result on your device.</p>
+<p>The Supporter Pack and the Christmas Pack are one-time purchases made through the App Store or Google Play. The Christmas Pack changes only how the stall looks, and can be bought only while the Christmas season runs. Apple or Google handles the payment; the developer never sees your card or payment details, only that the purchase went through. The game checks with the store which purchases your account owns (for example when you tap Restore Purchases) and saves the result on your device.</p>
 
 <h2>App stores and beta testing</h2>
 <p>Apple (App Store, TestFlight) and Google (Google Play) handle downloads, and may share crash reports and install counts with the developer, under their own privacy policies (<a href="https://www.apple.com/legal/privacy/">Apple</a>, <a href="https://policies.google.com/privacy">Google</a>). If you send feedback or screenshots through TestFlight or a Google Play test, the developer sees what you send together with the name and email address of your tester account.</p>
@@ -63,6 +72,6 @@ a{color:var(--link)}
 
 <h2>Contact</h2>
 <p>Questions about privacy: <a href="mailto:chengchris8715@gmail.com">chengchris8715@gmail.com</a></p>
-<p><em>Last updated: 1 December 2026.</em></p>
+<p><em>Last updated: 5 December 2026.</em></p>
 </body>
 </html>
