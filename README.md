@@ -1,6 +1,6 @@
 # Chris Cheng, portfolio
 
-The source of [chengboonrong.github.io](https://chengboonrong.github.io): a static, prerendered site with a Three.js city in the hero, case studies for five projects, and a print-ready résumé.
+The source of [chengboonrong.github.io](https://chengboonrong.github.io), a static, prerendered site with a Three.js city in the hero, project case studies, and a print-ready résumé.
 
 React 19, TypeScript, Vite, Tailwind v4, GSAP and three. Every route is rendered to HTML at build time and hydrated in the browser, so the whole site reads with JavaScript off.
 

@@ -3,7 +3,8 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, lazyPlugins } from "vite-plus";
 
 export default defineConfig(({ isSsrBuild }) => ({
-  fmt: {},
+  // public/ is copied to dist byte-for-byte; keep hand-written static pages as authored.
+  fmt: { ignorePatterns: ["public/**"] },
   lint: {
     plugins: ["oxc", "typescript", "unicorn", "react"],
     categories: {
