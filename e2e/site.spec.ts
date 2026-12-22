@@ -60,14 +60,17 @@ test("a card opens after the in-page work link", async ({ page }) => {
   await expect(page.locator("h1")).toHaveText("KL Rush");
 });
 
-test("the Boss, Bungkus! link opens the standalone beta page", async ({ page }) => {
+test("the Boss, Bungkus! link opens the standalone game page", async ({ page }) => {
   await page.goto("/");
   const popup = page.waitForEvent("popup");
-  await page.getByRole("link", { name: "Visit the beta page" }).click();
-  const beta = await popup;
-  await expect(beta).toHaveURL(/\/boss-bungkus\/$/);
-  await expect(beta.getByRole("link", { name: /Join on TestFlight/ })).toBeVisible();
-  await expect(beta.locator("video")).toHaveAttribute("controls", "");
+  await page.getByRole("link", { name: "Visit the game page" }).click();
+  const game = await popup;
+  await expect(game).toHaveURL(/\/boss-bungkus\/$/);
+  await expect(game.getByRole("link", { name: /App Store/ })).toHaveAttribute(
+    "href",
+    "https://apps.apple.com/my/app/boss-bungkus/id6840534498",
+  );
+  await expect(game.locator("video")).toHaveAttribute("controls", "");
 });
 
 for (const width of [320, 1440]) {

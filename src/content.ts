@@ -753,8 +753,8 @@ export const recentReleases = [
   {
     name: "Boss, Bungkus!",
     summary:
-      "A Malaysian roadside-stall game with a new trailer, an iPhone TestFlight beta and Android early-access sign-ups.",
-    link: { label: "Visit the beta page", href: "/boss-bungkus/" },
+      "A Malaysian roadside-stall game with a new trailer, out now on the App Store for iPhone. Android early-access sign-ups are open.",
+    link: { label: "Visit the game page", href: "/boss-bungkus/" },
   },
   {
     name: "11:47PM",
