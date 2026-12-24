@@ -101,7 +101,7 @@ function HeroMedia({ project }: { project: Project }) {
       <div className="vt-hero">
         <Img
           shot={cover}
-          sizes="(min-width: 768px) 40vw, 100vw"
+          sizes={tall ? "(min-width: 768px) 40vw, 100vw" : "100vw"}
           eager
           className={`border border-line ${tall ? "mx-auto max-h-[82dvh] w-auto" : "w-full"}`}
         />
@@ -203,7 +203,7 @@ function Hero({ project }: { project: Project }) {
       <p className="mt-6 max-w-[46ch] text-xl leading-snug text-ink/90 md:text-2xl">{summary}</p>
       <div className="mt-8 flex flex-wrap gap-4">
         {live && <External link={live} primary />}
-        <External link={repo} primary={!live} />
+        {repo && <External link={repo} primary={!live} />}
       </div>
     </div>
   );

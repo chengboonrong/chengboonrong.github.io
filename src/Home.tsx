@@ -147,7 +147,7 @@ function BikeTaxi({ p }: { p: Project }) {
   );
 }
 
-function Starlake({ p }: { p: Project }) {
+function FullBleedCard({ p }: { p: Project }) {
   return (
     <div className="relative flex h-full min-h-[75dvh] flex-col justify-end">
       <div data-vt={p.slug} className="zoom-frame absolute inset-0 overflow-hidden">
@@ -259,11 +259,12 @@ function ScreenshotCard({ p }: { p: Project }) {
 const cards: Record<string, (props: { p: Project }) => React.ReactNode> = {
   "kl-rush": KlRush,
   "bike-taxi": BikeTaxi,
-  starlake: Starlake,
+  starlake: FullBleedCard,
   "kiosk-anatomy": Kiosk,
   "lid-awake": LidAwake,
   agentpulse: ScreenshotCard,
   "ringgit-radar": ScreenshotCard,
+  pandeng: FullBleedCard,
 };
 
 function Work() {

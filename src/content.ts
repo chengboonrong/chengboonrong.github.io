@@ -162,7 +162,7 @@ export type Project = {
   cover?: Shot;
   video?: { src: string; poster: string; label: string };
   live?: Link;
-  repo: Link;
+  repo?: Link;
   /** A live page that may be framed on the case study, behind a click. */
   embed?: { src: string; title: string; note: string };
   overview: string;
@@ -744,6 +744,110 @@ export const projects: Project[] = [
         w: 780,
         h: 1688,
         caption: "A game’s price history, sale deadline and lowest recorded price.",
+      },
+    ],
+  },
+  {
+    slug: "pandeng",
+    index: "08",
+    name: "Pandeng",
+    kind: "Giant-climbing browser game",
+    year: "2026",
+    summary:
+      "Climb four stone giants while they walk, fly, roll and strike, and put out the lamps they carry.",
+    cover: {
+      src: m("pandeng-lighthouse-1600.webp"),
+      alt: "A small figure in a red cape faces a stone temple that walks on four legs with a burning lighthouse on its back",
+      w: 1600,
+      h: 900,
+    },
+    live: { label: "Play Pandeng", href: "https://chengboonrong.github.io/pandeng/" },
+    overview:
+      "The name is Chinese for climbing to the lamp. A fleet never came home, and the lamps left burning for it have held back the dawn for a thousand years. The statues woke, and took the lamps to go looking. You are the lamplighter, back to put the lamps out. Each giant is a level: reach it, grab on, climb while it tries to throw you off, and strike its lamps. A fifth, quiet chapter ends the story.",
+    approach: [
+      "The giants are sculpted offline in Python from signed distance fields. A coarse copy of each field ships with the game.",
+      "Hands, feet and the cape all read that field, so they rest on the carved stone and not on an invisible box.",
+      "Scripted players with a human reaction delay must finish every level. One of them is clumsy on purpose, and its falls helped set the order of the levels.",
+    ],
+    flow: {
+      title: "How a climb goes",
+      steps: [
+        "Find a way up",
+        "Hold on through the shake",
+        "Rest where it is flat",
+        "Strike the lamp",
+        "Climb to the next one",
+      ],
+    },
+    stack: [
+      "Three.js",
+      "WebGL2",
+      "GLSL",
+      "Web Audio",
+      "Python",
+      "Blender",
+      "MakeHuman base mesh",
+      "CMU motion capture",
+      "esbuild",
+      "Playwright",
+    ],
+    challenges: [
+      {
+        title: "Holding on to something that moves",
+        problem:
+          "The giants walk, roll and dive with the player hanging on, and the smallest drift looks like sliding.",
+        solution:
+          "While the player grips, the position is kept in the space of the stone part being held, so it moves with that part exactly. Each step then corrects it against the distance field.",
+        result: "Across 200 test grips of 12 seconds each, the hands never slid.",
+      },
+      {
+        title: "A dive nobody could catch",
+        problem:
+          "One giant flies, and the way up is to jump for her robe as she passes. A script tried every jump time and found that 6 of 8 dives could not be caught at all.",
+        solution: "She now levels out low over the water before she reaches the player.",
+        result: "All 8 dives can be caught, with 0.35 to 1.1 seconds to spare.",
+      },
+      {
+        title: "Everything in one file",
+        problem: "The game had to run from a single HTML file with nothing else to download.",
+        solution:
+          "The meshes are quantised, stored as differences and compressed. The stone texture is drawn on the GPU at startup, and every sound is synthesised.",
+        result: "About 6 MB in total, with no image or audio files.",
+      },
+    ],
+    outcome:
+      "Live on this site in English and Simplified Chinese, with touch, mouse and keyboard controls. The motion capture used in this project was obtained from mocap.cs.cmu.edu, created with funding from NSF EIA-0196217.",
+    limits: [
+      "Frame rate has not been measured across a range of phones. When a device cannot keep up, the game lowers its own resolution.",
+    ],
+    gallery: [
+      {
+        src: m("pandeng-climb-1600.webp"),
+        alt: "The figure climbing the carved back of the walking temple, with the lit tower above",
+        w: 1600,
+        h: 900,
+        caption: "Up the back of the lighthouse bearer.",
+      },
+      {
+        src: m("pandeng-victory-1600.webp"),
+        alt: "A headless winged statue with three burning lamps sweeps low past a broken column where the figure stands",
+        w: 1600,
+        h: 900,
+        caption: "The headless victory flies past a broken column.",
+      },
+      {
+        src: m("pandeng-arena-1600.webp"),
+        alt: "A stone arena standing on its edge like a wheel, with fires burning in its arches",
+        w: 1600,
+        h: 900,
+        caption: "The rolling arena, climbed from the inside.",
+      },
+      {
+        src: m("pandeng-keeper-1600.webp"),
+        alt: "The figure swings a hammer at the lamp on the shoulder of a helmeted stone giant",
+        w: 1600,
+        h: 900,
+        caption: "Striking the lamp on the harbour keeper’s shoulder.",
       },
     ],
   },

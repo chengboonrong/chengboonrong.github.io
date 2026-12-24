@@ -73,6 +73,17 @@ test("the Boss, Bungkus! link opens the standalone game page", async ({ page }) 
   await expect(game.locator("video")).toHaveAttribute("controls", "");
 });
 
+test("Pandeng is linked from its case study, and the game loads", async ({ page }) => {
+  await page.goto("/work/pandeng/");
+  await expect(page.getByRole("link", { name: "Play Pandeng" })).toHaveAttribute(
+    "href",
+    `${site.url}/pandeng/`,
+  );
+  // The start button stays disabled until the models are unpacked and WebGL is up.
+  await page.goto("/pandeng/");
+  await expect(page.locator("#go")).toBeEnabled({ timeout: 30_000 });
+});
+
 for (const width of [320, 1440]) {
   test(`no horizontal overflow at ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
