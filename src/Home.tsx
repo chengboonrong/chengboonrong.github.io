@@ -414,7 +414,7 @@ function Experience() {
                             size={18}
                             weight={ICON}
                             aria-hidden
-                            className="mt-1 shrink-0 text-muted transition-transform duration-200 group-open/role:rotate-180 md:mt-0 md:self-center"
+                            className="mt-1 shrink-0 text-muted transition-transform duration-200 motion-reduce:transition-none group-open/role:rotate-180 md:mt-0 md:self-center"
                           />
                         </summary>
                         <div className="pb-5">
