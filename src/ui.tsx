@@ -7,7 +7,7 @@ export const ICON = "regular" as const;
 export const pill =
   "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-[0.95rem] font-medium transition-[transform,background-color,border-color] duration-200 active:translate-y-px";
 export const pillPrimary = `${pill} bg-blue text-ground hover:bg-ink`;
-export const pillSecondary = `${pill} border border-line bg-ground/60 text-ink hover:border-ink`;
+export const pillSecondary = `${pill} border border-muted/55 bg-ground/60 text-ink hover:border-ink`;
 
 /** Loads the GSAP chunk after hydration and hands back its cleanup. */
 export function useMotion(run: "home" | "page") {

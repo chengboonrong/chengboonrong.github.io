@@ -36,6 +36,9 @@ function page(path) {
     `<meta property="og:description" content="${esc(description)}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${site.url}/og.png" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${esc(`${site.name}: ${site.headline}`)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
   ];
   if (path === "/")

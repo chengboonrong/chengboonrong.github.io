@@ -75,7 +75,7 @@ export const experience: Role[] = [
     place: "Petaling Jaya",
     points: [
       "Built complex full-stack features and contributed to architecture refactoring for more maintainable applications.",
-      "Optimized database queries and backend processing, reviewed code and resolved production performance issues.",
+      "Optimised database queries and backend processing, reviewed code and resolved production performance issues.",
     ],
   },
   {
@@ -646,13 +646,13 @@ export const projects: Project[] = [
     approach: [
       "Agent-specific adapters turn different session log formats into a common set of telemetry events.",
       "A local SQLite database keeps session history for usage charts and breakdowns by model or project.",
-      "The Mac dashboard, menu bar and desktop widgets show session activity at different levels of detail.",
+      "The Mac dashboard, menu bar, optional desktop strip above the Dock and desktop widgets show session activity at different levels of detail.",
     ],
     flow: {
       title: "From session log to dashboard",
       steps: [
         "Read local session logs",
-        "Normalize agent events",
+        "Normalise agent events",
         "Deduplicate usage records",
         "Store history in SQLite",
         "Show activity and usage",
@@ -676,7 +676,7 @@ export const projects: Project[] = [
       },
     ],
     outcome:
-      "Version 0.0.12 is available for Apple silicon Macs through Homebrew and GitHub Releases. It adds Gemini CLI support, reads compressed Codex session history and breaks down usage by model or project.",
+      "Version 0.0.18 is available for Apple silicon Macs running macOS 14 or later through Homebrew, a shell installer and GitHub Releases. It tracks Claude Code, Codex CLI, OpenCode, Grok CLI, Qwen Code and Gemini CLI sessions, with an optional desktop strip above the Dock and a menu bar summary showing per-session cat tiles, cost, plan limits, CPU and memory.",
     gallery: [
       {
         src: m("agentpulse-session-detail.webp"),
@@ -706,8 +706,8 @@ export const projects: Project[] = [
     overview:
       "Ringgit Radar tracks Malaysian Nintendo eShop prices. Shoppers can see what is on sale, when offers end and the lowest price recorded since tracking began. The Flutter web app stores the wish list on the device.",
     approach: [
-      "A Go collector records eShop prices in PostgreSQL, and a read API serves the catalog and price history to the Flutter web app.",
-      "A Raspberry Pi runs the nightly collection separately from the public app and API.",
+      "A Go collector records eShop prices in PostgreSQL, and a read API serves the catalogue and price history to the Flutter web app.",
+      "A Raspberry Pi 3B hosts PostgreSQL, the read API, the nightly sweep and backups behind a Cloudflare Tunnel, while Vercel serves the static site and Flutter web app.",
       "The web app supports English, Bahasa Melayu and Simplified Chinese.",
     ],
     flow: {
@@ -719,7 +719,7 @@ export const projects: Project[] = [
         "Render offers and history in Flutter",
       ],
     },
-    stack: ["Go", "PostgreSQL", "Supabase", "Flutter Web", "Vercel", "Raspberry Pi"],
+    stack: ["Go", "PostgreSQL", "Cloudflare Tunnel", "Flutter Web", "Vercel", "Raspberry Pi"],
     challenges: [
       {
         title: "Giving the nightly sweep time to finish",
@@ -872,7 +872,7 @@ export const recentReleases = [
   {
     name: "FotoFree",
     summary:
-      "An iPhone and iPad photo cleaner that lets you review a small batch at a time. Version 1.0 is on the App Store.",
+      "An iPhone and iPad photo cleaner that lets you review a small batch at a time. Version 1.2.1 is on the App Store.",
     link: { label: "View FotoFree", href: "https://chengboonrong.github.io/fotofree-site/" },
   },
 ];
