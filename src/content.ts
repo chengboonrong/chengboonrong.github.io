@@ -763,7 +763,7 @@ export const projects: Project[] = [
     },
     live: { label: "Play Pandeng", href: "https://chengboonrong.github.io/pandeng/" },
     overview:
-      "The name is Chinese for climbing to the lamp. A fleet never came home, and the lamps left burning for it have held back the dawn for a thousand years. The statues woke, and took the lamps to go looking. You are the lamplighter, back to put the lamps out. Each giant is a level: reach it, grab on, climb while it tries to throw you off, and strike its lamps. A fifth, quiet chapter ends the story.",
+      "The name is Chinese for climbing to the lamp. A fleet never came home, and the lamps left burning for it have held back the dawn for a thousand years. The statues woke, and took the lamps to go looking. You are the lamplighter, back to put the lamps out. Each giant is a level: reach it, grab on, climb while it tries to throw you off, and strike its lamps. A long fall kills you, and so does a stone fist or a foot. You wake back at the start, and the lamps you put out stay out. A fifth, quiet chapter ends the story.",
     approach: [
       "The giants are sculpted offline in Python from signed distance fields. A coarse copy of each field ships with the game.",
       "Hands, feet and the cape all read that field, so they rest on the carved stone and not on an invisible box.",
