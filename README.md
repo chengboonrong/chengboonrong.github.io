@@ -30,7 +30,9 @@ Tests run against the built site, so run `npm run build` first. Tests use port 4
 
 Everything the site says lives in `src/content.ts`, and images and video live in `public/media/`. A new project needs an entry in `projects`, and a card composition in the `cards` map in `src/Home.tsx`. Its route, sitemap entry and case study follow from the entry.
 
-Images named `-1600.webp` under `kl-*` or `starlake-*` need an `-800.webp` partner, used for `srcset`.
+Images named `-1600.webp` under `kl-*`, `starlake-*` or `pandeng-*` need an `-800.webp` partner, used for `srcset`.
+
+`public/pandeng/index.html` is the game Pandeng, one generated file with everything inside it. Replace it whole; do not edit it.
 
 Two files are generated and committed. Regenerate them after the content changes:
 

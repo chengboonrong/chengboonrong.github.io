@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* The game is one 6 MB file; scanning it for class names only adds stray CSS. */
+@source not "../public/pandeng";
 
 @theme {
   --color-ground: #07080e;
@@ -132,6 +134,12 @@
 
 .card-scrim {
   background: linear-gradient(0deg, rgb(7 8 14 / 0.94), rgb(7 8 14 / 0.55) 34%, transparent 62%);
+}
+/* On phones the text column reaches higher up the picture. */
+@media (max-width: 767px) {
+  .card-scrim {
+    background: linear-gradient(0deg, rgb(7 8 14 / 0.94), rgb(7 8 14 / 0.72) 48%, transparent 84%);
+  }
 }
 
 /* Route change: the new page wipes up, and the nav stays put. */
