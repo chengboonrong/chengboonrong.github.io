@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   ArrowUpRight,
+  CaretDown,
   Check,
   Copy,
   GithubLogo,
@@ -169,7 +170,7 @@ function FullBleedCard({ p }: { p: Project }) {
 
 function Kiosk({ p }: { p: Project }) {
   return (
-    <div className="flex h-full flex-col gap-8 p-5 pt-10 md:grid md:grid-cols-[1fr_minmax(0,auto)_1fr] md:gap-10 md:p-10 md:pt-24">
+    <div className="flex h-full flex-col gap-8 p-5 pt-10 md:grid md:grid-cols-[1fr_minmax(0,42%)_1fr] md:gap-10 md:p-10 md:pt-24 lg:grid-cols-[1fr_minmax(0,auto)_1fr]">
       <div className="flex flex-col justify-between gap-6">
         <Numeral p={p} className="text-[clamp(6rem,14vw,13rem)]" />
         <Name p={p} className="text-[clamp(3.5rem,6.6vw,7rem)]" />
@@ -210,7 +211,7 @@ function LidAwake({ p }: { p: Project }) {
       <div data-vt={p.slug} className="min-h-0 overflow-hidden">
         <pre
           aria-hidden
-          className="overflow-hidden font-mono text-[clamp(0.68rem,1.28vw,1.25rem)] leading-[1.42] text-muted"
+          className="overflow-hidden font-mono text-[clamp(0.68rem,1.28vw,1.25rem)] leading-[1.42] text-muted [mask-image:linear-gradient(90deg,#000_88%,transparent)] md:[mask-image:none]"
         >
           <code>
             {lines.map((line) =>
@@ -310,9 +311,18 @@ function Work() {
                 href={link.href}
                 target="_blank"
                 rel="noopener"
-                className="mt-3 inline-flex min-h-11 w-fit items-center gap-2 text-blue hover:underline"
+                className="mt-3 inline-flex min-h-11 w-fit items-center gap-1.5 text-blue hover:underline"
               >
-                {link.label} <ArrowUpRight size={16} weight={ICON} aria-hidden />
+                <span>
+                  {link.label}
+                  {"\u00A0"}
+                  <ArrowUpRight
+                    size={16}
+                    weight={ICON}
+                    aria-hidden
+                    className="inline shrink-0 align-text-bottom"
+                  />
+                </span>
               </a>
             </li>
           ))}
@@ -393,11 +403,19 @@ function Experience() {
                   return (
                     <li key={role.title}>
                       <details open={open} className="group/role">
-                        <summary className="flex min-h-11 flex-col gap-1 py-3 md:flex-row md:items-baseline md:justify-between md:gap-8">
-                          <span className="text-lg font-medium md:text-xl">{role.title}</span>
-                          <span className="shrink-0 font-mono text-sm text-muted">
-                            {role.period}
+                        <summary className="flex min-h-11 items-start justify-between gap-4 py-3 md:items-baseline md:gap-8">
+                          <span className="flex flex-col gap-1 md:flex-1 md:flex-row md:items-baseline md:justify-between md:gap-8">
+                            <span className="text-lg font-medium md:text-xl">{role.title}</span>
+                            <span className="shrink-0 font-mono text-sm text-muted">
+                              {role.period}
+                            </span>
                           </span>
+                          <CaretDown
+                            size={18}
+                            weight={ICON}
+                            aria-hidden
+                            className="mt-1 shrink-0 text-muted transition-transform duration-200 group-open/role:rotate-180 md:mt-0 md:self-center"
+                          />
                         </summary>
                         <div className="pb-5">
                           <p className="mb-3 text-sm text-muted">{role.place}</p>
@@ -495,7 +513,7 @@ function Contact() {
       <a
         href={`mailto:${site.email}`}
         data-magnetic
-        className="display mt-8 inline-block max-w-full text-[calc((100vw-2.5rem)/9.8)] tracking-normal text-ink transition-colors hover:text-blue md:mt-10 md:text-[calc((min(100vw,1600px)-5rem)/9.8)]"
+        className="display mt-8 inline-flex min-h-11 max-w-full items-center text-[calc((100vw-2.5rem)/9.8)] tracking-normal text-ink transition-colors hover:text-blue md:mt-10 md:text-[calc((min(100vw,1600px)-5rem)/9.8)]"
       >
         {site.email}
       </a>

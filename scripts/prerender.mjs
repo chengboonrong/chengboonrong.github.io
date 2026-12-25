@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), "..", "dist");
 const server = join(dist, ".ssr");
-const { render, pageMeta, routes, site } = await import(
+const { render, pageMeta, projects, routes, site } = await import(
   pathToFileURL(join(server, "entry-server.js")).href
 );
 const template = readFileSync(join(dist, "index.html"), "utf8");
@@ -27,6 +27,21 @@ const person = {
 function page(path) {
   const { title, description, known } = pageMeta(path);
   const url = site.url + path;
+  const slug = path.match(/^\/work\/([^/]+)\/$/)?.[1];
+  const cover = slug ? projects.find((p) => p.slug === slug)?.cover : undefined;
+  const ogImage = cover
+    ? {
+        url: site.url + cover.src,
+        w: cover.w,
+        h: cover.h,
+        alt: cover.alt,
+      }
+    : {
+        url: `${site.url}/og.png`,
+        w: 1200,
+        h: 630,
+        alt: `${site.name}: ${site.headline}`,
+      };
   const tags = [
     `<meta name="description" content="${esc(description)}" />`,
     known ? `<link rel="canonical" href="${url}" />` : '<meta name="robots" content="noindex" />',
@@ -35,7 +50,10 @@ function page(path) {
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
     `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:image" content="${site.url}/og.png" />`,
+    `<meta property="og:image" content="${ogImage.url}" />`,
+    `<meta property="og:image:width" content="${ogImage.w}" />`,
+    `<meta property="og:image:height" content="${ogImage.h}" />`,
+    `<meta property="og:image:alt" content="${esc(ogImage.alt)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
   ];
   if (path === "/")

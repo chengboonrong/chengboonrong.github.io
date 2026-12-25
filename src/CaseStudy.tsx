@@ -37,7 +37,6 @@ function Facade({ project, tall }: { project: Project; tall: boolean }) {
             src={embed.src}
             title={embed.title}
             sandbox="allow-scripts allow-same-origin"
-            loading="lazy"
             className="absolute inset-0 size-full"
           />
         ) : (
@@ -208,7 +207,7 @@ function Hero({ project }: { project: Project }) {
     </div>
   );
   return tall ? (
-    <header className={`${wrap} grid items-end gap-10 pb-12 pt-28 md:grid-cols-12 md:pt-32`}>
+    <header className={`${wrap} grid items-start gap-10 pb-12 pt-28 md:grid-cols-12 md:pt-32`}>
       <div className="md:col-span-7">{text}</div>
       <div className="md:col-span-5">
         <HeroMedia project={project} />

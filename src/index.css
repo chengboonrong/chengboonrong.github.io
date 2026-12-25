@@ -118,8 +118,9 @@
     background: linear-gradient(
       0deg,
       var(--color-ground) 8%,
-      rgb(7 8 14 / 0.72) 38%,
-      transparent 62%
+      rgb(7 8 14 / 0.78) 54%,
+      rgb(7 8 14 / 0.48) 72%,
+      transparent 88%
     );
   }
 }
