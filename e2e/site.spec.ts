@@ -84,6 +84,43 @@ test("Pandeng is linked from its case study, and the game loads", async ({ page 
   await expect(page.locator("#go")).toBeEnabled({ timeout: 30_000 });
 });
 
+test("recent project case studies render hero media and expected links", async ({ page }) => {
+  const cases = [
+    {
+      route: "/work/teamstead/",
+      title: "Teamstead",
+      links: ["https://github.com/chengboonrong/teamstead"],
+    },
+    {
+      route: "/work/unflatpack/",
+      title: "Unflatpack",
+      links: ["https://unflatpack.vercel.app", "https://github.com/chengboonrong/unflatpack"],
+    },
+    {
+      route: "/work/gnm-live-face/",
+      title: "GNM Live Face",
+      links: ["https://github.com/chengboonrong/gnm-live-face"],
+    },
+    {
+      route: "/work/worldspindle/",
+      title: "Worldspindle",
+      links: ["https://github.com/chengboonrong/worldspindle"],
+    },
+  ];
+  for (const item of cases) {
+    await page.goto(item.route, { waitUntil: "load" });
+    await expect(page.locator("h1")).toHaveText(item.title);
+    const heroImg = page.locator(".vt-hero img").first();
+    await expect(heroImg).toBeVisible();
+    expect(await heroImg.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(
+      true,
+    );
+    for (const href of item.links) {
+      await expect(page.locator(`a[href="${href}"]`)).toHaveCount(1);
+    }
+  }
+});
+
 for (const width of [320, 1440]) {
   test(`no horizontal overflow at ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });

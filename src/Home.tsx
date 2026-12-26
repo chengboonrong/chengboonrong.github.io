@@ -257,6 +257,31 @@ function ScreenshotCard({ p }: { p: Project }) {
   );
 }
 
+function DiagramCard({ p }: { p: Project }) {
+  return (
+    <div className="flex h-full flex-col md:grid md:grid-cols-12 md:items-center">
+      <div className={`flex flex-col justify-between gap-8 md:col-span-5 ${textPad}`}>
+        <Numeral p={p} className="text-[clamp(5rem,10vw,10rem)]" />
+        <div className="space-y-4">
+          <Name p={p} className="text-[clamp(3rem,5.8vw,6.4rem)]" />
+          <Kind p={p} />
+          <Summary p={p} />
+          <Go />
+        </div>
+      </div>
+      <div className="order-first flex items-center justify-center border-b border-line p-5 md:order-none md:col-span-7 md:h-full md:border-b-0 md:py-20 md:pr-10">
+        <div data-vt={p.slug} className="zoom-frame max-h-full overflow-hidden border border-line">
+          <Img
+            shot={p.cover!}
+            sizes="(min-width: 768px) 54vw, 100vw"
+            className="h-auto max-h-[calc(100dvh-9rem)] w-full object-contain md:w-auto"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const cards: Record<string, (props: { p: Project }) => React.ReactNode> = {
   "kl-rush": KlRush,
   "bike-taxi": BikeTaxi,
@@ -266,6 +291,10 @@ const cards: Record<string, (props: { p: Project }) => React.ReactNode> = {
   agentpulse: ScreenshotCard,
   "ringgit-radar": ScreenshotCard,
   pandeng: FullBleedCard,
+  teamstead: ScreenshotCard,
+  unflatpack: ScreenshotCard,
+  "gnm-live-face": ScreenshotCard,
+  worldspindle: DiagramCard,
 };
 
 function Work() {

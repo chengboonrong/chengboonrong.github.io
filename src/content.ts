@@ -851,6 +851,347 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "teamstead",
+    index: "09",
+    name: "Teamstead",
+    kind: "Self-hosted HR system",
+    year: "2026",
+    summary:
+      "An open-source, self-hosted HR system for leave, payslips and HR admin, with an MCP connector for Claude and ChatGPT.",
+    cover: {
+      src: m("teamstead-architecture-dark-1600.webp"),
+      alt: "Teamstead architecture: an MCP client and browser reach teamstead serve through nginx, backed by PostgreSQL 16, private file storage, hourly Google Directory reconcile and SMTP email",
+      w: 1600,
+      h: 893,
+    },
+    repo: { label: "GitHub repository", href: "https://github.com/chengboonrong/teamstead" },
+    overview:
+      "Teamstead lets employees check leave balances, submit or cancel leave and open payslips from Claude or ChatGPT, while HR manages staff, holidays, imports and approvals in a browser admin site. Claude and ChatGPT render balances, forms, payslips and pending approvals as interactive cards with buttons using A2UI, while other MCP clients receive plain text. Everything runs as one Rust binary backed by PostgreSQL 16, under the GNU AGPL-3.0-only licence.",
+    approach: [
+      "One static Rust binary serves HTTP routes, the stateless Streamable HTTP MCP endpoint, the OAuth 2.1 server, Google Directory reconciliation and database migrations.",
+      "Security invariants live in PostgreSQL as well as application code: the app role can only read and insert into the audit log, and leave mutations take row locks.",
+      "A frozen Python reference service defines the baseline, and four recorded replay suites plus the MCP conformance suite verify behaviour on every change.",
+    ],
+    flow: {
+      title: "From chat request to HR record",
+      steps: [
+        "Sign in with Google and OAuth 2.1",
+        "Preview leave dates and balance",
+        "Confirm within 10 minutes",
+        "Lock balance and write audit row",
+        "Notify approver over SMTP",
+      ],
+    },
+    stack: [
+      "Rust",
+      "Axum",
+      "Tokio",
+      "SQLx",
+      "PostgreSQL 16",
+      "OAuth 2.1",
+      "MCP (Streamable HTTP)",
+      "A2UI",
+      "Docker Compose",
+    ],
+    challenges: [
+      {
+        title: "Porting a whole service without changing wire behaviour",
+        problem:
+          "MCP tool errors are read by language models, and OAuth and chat clients expect exact status codes, headers and schemas.",
+        solution:
+          "The Rust port keeps the same routes, schemas, environment variables and database as the frozen Python reference, and runs four recorded replay suites plus the official MCP conformance suite in CI.",
+        result:
+          "Ships as one static musl binary built with rustls and aws-lc-rs with no OpenSSL, compatible with existing sessions and tokens.",
+      },
+      {
+        title: "Preventing double approvals and replayed logins",
+        problem:
+          "Concurrent manager actions can deduct a leave balance twice, and replayed OAuth codes or refresh tokens expose employee data.",
+        solution:
+          "Leave changes take 13 SELECT ... FOR UPDATE row locks in Postgres, and each login tracks a token family so reusing a refresh token or repeating a valid code exchange revokes the whole family.",
+      },
+      {
+        title: "Keeping sensitive documents and edits safe",
+        problem:
+          "Medical certificates and payslips must stay private, and one mistaken click in HR admin can terminate an employee or change access.",
+        solution:
+          "Uploads check file magic bytes and stay in private storage with no-store headers and audited reads. Status, HR access and email edits open a preview first and require confirmation, and account status is checked live on every request.",
+      },
+    ],
+    outcome:
+      "Version 0.2.0 is released with multi-arch Linux container images (amd64 and arm64) under GNU AGPL-3.0-only, with eleven MCP tools (four writes) and guides for both free self-hosted trials and production Docker Compose deployments.",
+    limits: [
+      "Tested with synthetic employee data only; not yet used with real employee data.",
+      "Google Directory sync has been tested only against stub endpoints, not a real Google Directory.",
+      "Chat cards were tested in Claude and ChatGPT on the web, not on a phone, and button presses in ChatGPT take about 5 to 8 seconds.",
+    ],
+    gallery: [],
+  },
+  {
+    slug: "unflatpack",
+    index: "10",
+    name: "Unflatpack",
+    kind: "Assembly guide generator",
+    year: "2026",
+    summary:
+      "Turn photos of a paper assembly manual into an animated, bilingual step-by-step guide that downloads as one offline HTML file.",
+    cover: {
+      src: m("unflatpack-preview-1280.webp"),
+      alt: "Unflatpack preview: an isometric six-drawer rolling cabinet with a yellow top drawer sliding open and a playback scrubber",
+      w: 1280,
+      h: 640,
+    },
+    live: { label: "Open Unflatpack", href: "https://unflatpack.vercel.app" },
+    repo: { label: "GitHub repository", href: "https://github.com/chengboonrong/unflatpack" },
+    overview:
+      "Unflatpack converts up to 12 photos of a printed furniture or hardware manual into an interactive isometric guide in English and Simplified Chinese. Readers can replay each step, scrub through the animation, check part counts and download a single HTML file that works offline. The public site on Vercel needs no account or backend: you can explore the 12-step cabinet example without a key, or bring your own Anthropic Claude, OpenAI or Google Gemini API key.",
+    approach: [
+      "The public site is purely static: the browser resizes photos to JPEG and sends them straight to the chosen AI provider, then clears the key on completion, provider switch or page exit.",
+      "Generated scenes go through a strict schema and geometry validator before rendering, and the isometric viewer uses the same third-party MIT drawing kit as Kiosk Anatomy.",
+      "Each downloaded guide embeds its own viewer code, styles and validated scene data in one self-contained HTML file, with an optional Node, Supabase and Stripe server mode for credit-based hosting.",
+    ],
+    flow: {
+      title: "From paper manual to offline guide",
+      steps: [
+        "Upload manual photos",
+        "Resize to JPEG in browser",
+        "Generate bilingual scene JSON",
+        "Validate schema and geometry",
+        "Embed into one HTML file",
+      ],
+    },
+    stack: [
+      "JavaScript",
+      "SVG",
+      "esbuild",
+      "Node.js",
+      "Anthropic Claude",
+      "OpenAI",
+      "Google Gemini",
+      "Vercel",
+      "Supabase and Stripe (optional server mode)",
+    ],
+    challenges: [
+      {
+        title: "Catching bad geometry before a user sees it",
+        problem:
+          "Multimodal models can return out-of-bounds coordinates, missing shape references or animations that leave parts floating in mid-air.",
+        solution:
+          "A validator checks the full scene schema, bounds coordinates within 5,000 mm, caps shapes at 80, verifies every instance range, checks hinge angles within 180 degrees and requires every slide animation to end at [0, 0, 0].",
+      },
+      {
+        title: "Choosing the default model on a real manual",
+        problem:
+          "Faster, cheaper models look tempting until they misread small hardware drawings.",
+        solution:
+          "Both Claude Opus 5.5 and Sonnet 5.5 were run on the same two-page six-drawer cabinet manual with the same prompt and high effort. Opus identified the push-in plug in step 4 while Sonnet told the reader to drive a screw.",
+        result:
+          "Claude Opus 5.5 is the default (4 min 32 s, 10,003 input and 31,146 output tokens, estimated at $0.66 vs Sonnet at 3 min 40 s and $0.33).",
+      },
+      {
+        title: "Handling personal keys without a server",
+        problem:
+          "Sending user API keys through a hosted backend creates trust and operational risk, while saving keys in browser storage leaks them across sessions.",
+        solution:
+          "In personal-key mode the browser talks directly to the provider, keeps keys out of browser storage and exported HTML, and clears the field after every run or navigation.",
+      },
+    ],
+    outcome:
+      "Live at unflatpack.vercel.app as a static personal-key app with an interactive 12-step cabinet example you can open without a key, plus an optional self-hosted server mode with Supabase wallets and Stripe checkout.",
+    limits: [
+      "Validation checks structure and geometry, not whether the model read every printed drawing accurately; the published cabinet example required manual fixes against the paper manual.",
+      "A two-page manual took about four and a half minutes with Claude Opus 5.5 while keeping the tab open.",
+      "OpenAI and Gemini costs were not benchmarked on the cabinet manual.",
+    ],
+    gallery: [
+      {
+        src: m("unflatpack-step-01-en.webp"),
+        alt: "Step 1 of the cabinet guide in English showing six drawer rails fitted to one side panel",
+        w: 390,
+        h: 844,
+        caption: "Step 1 in English, light theme.",
+      },
+      {
+        src: m("unflatpack-step-06-zh.webp"),
+        alt: "Step 6 in Simplified Chinese showing four casters fitted to the cabinet on its side",
+        w: 390,
+        h: 844,
+        caption: "Step 6 in Simplified Chinese.",
+      },
+      {
+        src: m("unflatpack-step-12-dark.webp"),
+        alt: "Step 12 in the dark theme showing the finished six-drawer cabinet in Simplified Chinese",
+        w: 390,
+        h: 844,
+        caption: "Step 12 in the dark theme.",
+      },
+    ],
+  },
+  {
+    slug: "gnm-live-face",
+    index: "11",
+    name: "GNM Live Face",
+    kind: "Real-time 3D voice interface",
+    year: "2026",
+    summary:
+      "A talking 3D clay head built on Google GNM Head and Three.js, with browser photo-to-head creation and live voice lip sync.",
+    cover: {
+      src: m("gnm-live-face-preview-1280.webp"),
+      alt: "GNM Live Face running in the browser: a terracotta clay head with white sculpted hair speaking through Gemini Live alongside voice and lip-delay controls",
+      w: 1280,
+      h: 720,
+    },
+    repo: { label: "GitHub repository", href: "https://github.com/chengboonrong/gnm-live-face" },
+    overview:
+      "GNM Live Face gives Gemini Live and OpenAI GPT-Live an expressive clay face in the browser. It renders Google's GNM Head in Three.js with 24 voices, real-time lip sync, nine clause-by-clause moods, blinking, gaze shifts and nods while listening. A built-in character creator lets you start from 13 preset heads or from your own photos, pull the face directly with the mouse, adjust 38 sliders, pick from 14 clay hairstyles and copy a shareable head code.",
+    approach: [
+      "Both voice APIs deliver transcripts before audio, so the browser aligns upcoming phonemes against 16 frequency bands every 5 ms instead of guessing from raw sound alone.",
+      "Photo-to-head fitting runs Google's 729-point landmark model inside a Web Worker using LiteRT.js so photos never leave the browser and the head keeps talking while fitting.",
+      "Starter heads, face sliders and direct mesh pulling derive from GNM's statistical face space, while each hair lock is clay swept along a scalp curve and anchored to the nearest skin points.",
+    ],
+    flow: {
+      title: "From live voice to moving clay",
+      steps: [
+        "Receive transcript ahead of audio",
+        "Map words to stressed phonemes",
+        "Match 16 audio bands every 5 ms",
+        "Blend lips, jaw, mood and gaze",
+        "Delay lips to match speaker output",
+      ],
+    },
+    stack: [
+      "TypeScript",
+      "Three.js",
+      "Vite",
+      "Google GNM Head",
+      "Gemini Live",
+      "OpenAI GPT-Live",
+      "LiteRT.js",
+      "HeadAudio",
+      "Python",
+    ],
+    challenges: [
+      {
+        title: "Lip sync that hits stops and handles Bluetooth delay",
+        problem:
+          "Audio-only lip sync misses bilabial closures like p, b and m, and Bluetooth or AirPlay speakers can lag half a second behind playback.",
+        solution:
+          "Because transcripts arrive 0.3 to 1.4 seconds early, a 5 ms matcher aligns expected phonemes to 16 frequency bands, prevents p, b, m, f and v from blending open, and waits for actual audio output latency with a manual delay slider. HeadAudio acts as fallback when text is absent.",
+        result:
+          "On held-out recordings across 24 voices, the right sound was on the lips 88 to 93% of the time for Gemini Live and 87 to 95% for GPT-Live, with 90% of onsets within 18 to 32 ms and p/b/m closures hitting 173 of 177 (Gemini) and 183 of 194 (GPT-Live).",
+      },
+      {
+        title: "Fitting a 3D head from photos on the client",
+        problem:
+          "Uploading personal photos to a server raises privacy issues, and landmark inference on the main thread stalls 3D rendering.",
+        solution:
+          "A Web Worker handles photo fitting (loading about 45 MB on first use, most of it Google's landmark model) to extract 729 points per photo, then least squares solves for one head across all photos as a blend of 25 GNM shape components alongside camera, pose and expression.",
+        result:
+          "On 100 synthetic people, average surface error dropped from 3.4 mm for the base clay head to 2.3 mm from one front photo and 1.9 mm from five photos.",
+      },
+      {
+        title: "Sculpting a head by dragging the clay",
+        problem:
+          "38 sliders give fine control, but dragging a cheek or nose directly feels much more natural.",
+        solution:
+          "Following Lewis and Anjyo's direct manipulation of blendshapes, a small least-squares solve moves the few sliders that bring the grabbed point to the pointer, while clay hair locks stay anchored to the nearest skin points.",
+      },
+    ],
+    outcome:
+      "Version 0.2.0 is released on GitHub under the MIT licence (the GNM head model is Apache 2.0), with a one-minute preview film showing an unscripted Gemini Live conversation and pages for expressions, lip sync and moods that need no API key; main adds browser photo-to-head fitting.",
+    limits: [
+      "English only, and single-word mood rules can be fooled by irony or broader context.",
+      "Photos recover face shape only; hair, eyebrows and colours are chosen manually, and the millimetre figures come from synthetic faces rather than real photographs.",
+      "Audio plays 0.15 s late so lips and sound meet, extreme slider combinations can let teeth or eyeballs touch skin, and it was tested only in Chrome on one Mac (except photos, which also work in Firefox and Safari's engine); very long sessions and other browsers are untested.",
+    ],
+    gallery: [
+      {
+        src: m("gnm-live-face-characters-1600.webp"),
+        alt: "Grid of twelve clay heads in different skin tones, facial structures, eye colours and sculpted clay hairstyles",
+        w: 1600,
+        h: 661,
+        caption: "Twelve heads built with the character creator.",
+      },
+    ],
+  },
+  {
+    slug: "worldspindle",
+    index: "12",
+    name: "Worldspindle",
+    kind: "Local-first Rust simulator",
+    year: "2026",
+    summary:
+      "A local-first Rust simulator that runs apps against simulated devices and services, and judges outcomes from independent evidence.",
+    cover: {
+      src: m("worldspindle-architecture-dark-1600.webp"),
+      alt: "Worldspindle architecture: sim-cli loads YAML worlds through sim-spec, sim-core runs protocol servers, fault proxies and Android or iOS app actors, and writes masked SQLite events and SHA-256 reports under runs/",
+      w: 1600,
+      h: 1563,
+    },
+    repo: { label: "GitHub repository", href: "https://github.com/chengboonrong/worldspindle" },
+    overview:
+      "Worldspindle tests what happens when real-world faults hit multi-actor systems, such as a payment committing right before the network drops the reply. Worlds and scenarios are declared in YAML against JSON Schema Draft 2020-12 and executed by a three-crate Rust workspace against synthetic or loopback protocol services, local backends, Android emulators and iOS simulators. Instead of trusting an app's own logs, assertions read independent resource snapshots and an append-only event journal.",
+    approach: [
+      "Three Rust crates separate schema loading and typed validation (sim-spec), execution and evidence capture (sim-core), and the CLI (sim-cli) with JUnit XML output for CI.",
+      "Every run produces an append-only SQLite event journal, JSONL export, raw device or receipt artifacts, and a run.lock.json recording input and evidence SHA-256 digests.",
+      "Parallel actor blocks use explicit barriers and failure policies (wait_all or fail_fast), and teardown failures quarantine the leaked lease and fail the run.",
+    ],
+    flow: {
+      title: "How a scenario run is judged",
+      steps: [
+        "Validate world and scenario YAML",
+        "Provision services, proxies and devices",
+        "Run actors and inject faults",
+        "Record masked events in SQLite",
+        "Assert on independent snapshots",
+      ],
+    },
+    stack: [
+      "Rust",
+      "Tokio",
+      "SQLite (rusqlite)",
+      "JSON Schema Draft 2020-12",
+      "Android SDK / Simee / scrcpy",
+      "Xcode simctl / idb",
+      "JUnit XML",
+    ],
+    challenges: [
+      {
+        title: "Catching duplicate charges after a dropped reply",
+        problem:
+          "When a payment sandbox commits and the reply is lost, an app that retries with a new idempotency key silently double-charges the customer.",
+        solution:
+          "A scoped fault proxy drops the first upstream reply after commit, and the scenario asserts on the payment adapter's own independent capture ledger and the ESC/POS printer's recorded receipt jobs.",
+        result:
+          "The positive recovery scenario passes with 1 capture (MYR 24.50) and 1 receipt; the negative regression retries with a new key and fails with 2 captures (MYR 49.00).",
+      },
+      {
+        title: "Running multiple iOS simulators without exhausting RAM",
+        problem:
+          "A default iOS simulator boots over 250 processes and uses roughly 2.4 to 2.5 GB of memory, making parallel mobile scenarios heavy on a laptop.",
+        solution:
+          "An optional slim mode turns off 102 unneeded simulator services while keeping UI taps, typing, accessibility trees, keychain, web views and local notifications working, and records the mode in run.lock.json.",
+        result:
+          "Measured on an M1 Max (iOS 27.0), memory dropped from 2.4 to 2.5 GB down to 0.84 GB for one simulator (about 100 processes), and from 4.3 to 5.2 GB down to 1.6 GB for two.",
+      },
+      {
+        title: "Keeping secrets out of evidence and tests reproducible",
+        problem:
+          "CI scenarios need test-account credentials and real device diagnostics without leaking secrets into YAML files or run reports.",
+        solution:
+          "Variables using {secret_env: NAME} resolve at runtime and pass through a redactor before events and reports are written, while Android runners keep SDK emulators and Simee clones on separate console port ranges (5554 to 5616 and 5618 to 5680), iOS runs boot and delete a fresh simulator per run, and teardown is verified.",
+      },
+    ],
+    outcome:
+      "Version 0.2 is released as source with Android emulator diagnostics (verified on Android 15 Pixel 5 and Pixel Tablet in GitHub Actions); main adds the v0.3 loopback protocol lab and v0.4 parallel multi-actor and iOS/Android app-actor previews.",
+    limits: [
+      "Source distribution only; Cargo publication and licence selection remain open.",
+      "Screenshots are saved unmasked, and full app-actor runs execute locally rather than in CI.",
+      "Physical devices, general HTTP route mocks and an embedded desktop UI are not yet implemented.",
+    ],
+    gallery: [],
+  },
 ];
 
 export const recentReleases = [

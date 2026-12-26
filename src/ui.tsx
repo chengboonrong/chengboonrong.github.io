@@ -35,7 +35,7 @@ export function Img({
   eager?: boolean;
   className?: string;
 }) {
-  const srcSet = /\/(kl|starlake|pandeng)-.*-1600\.webp$/.test(shot.src)
+  const srcSet = /\/(kl|starlake|pandeng|teamstead|gnm|worldspindle)-.*-1600\.webp$/.test(shot.src)
     ? `${shot.src.replace("-1600", "-800")} 800w, ${shot.src} 1600w`
     : undefined;
   return (
