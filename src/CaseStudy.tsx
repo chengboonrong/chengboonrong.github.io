@@ -196,7 +196,7 @@ function Hero({ project }: { project: Project }) {
       <p className="font-mono text-sm text-muted">
         {kind}, {year}
       </p>
-      <h1 tabIndex={-1} className="display mt-4 text-[clamp(4.5rem,15vw,17rem)]">
+      <h1 tabIndex={-1} className="display mt-4 text-[clamp(3.6rem,15vw,17rem)]">
         {name}
       </h1>
       <p className="mt-6 max-w-[46ch] text-xl leading-snug text-ink/90 md:text-2xl">{summary}</p>
