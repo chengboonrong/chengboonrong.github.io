@@ -948,7 +948,7 @@ export const projects: Project[] = [
       "Unflatpack converts up to 12 photos of a printed furniture or hardware manual into an interactive isometric guide in English and Simplified Chinese. Readers can replay each step, scrub through the animation, check part counts and download a single HTML file that works offline. The public site on Vercel needs no account or backend: you can explore the 12-step cabinet example without a key, or bring your own Anthropic Claude, OpenAI or Google Gemini API key.",
     approach: [
       "The public site is purely static: the browser resizes photos to JPEG and sends them straight to the chosen AI provider, then clears the key on completion, provider switch or page exit.",
-      "Generated scenes go through a strict schema and geometry validator before rendering, and the isometric viewer reuses the MIT drawing kit built for Kiosk Anatomy.",
+      "Generated scenes go through a strict schema and geometry validator before rendering, and the isometric viewer uses the same third-party MIT drawing kit as Kiosk Anatomy.",
       "Each downloaded guide embeds its own viewer code, styles and validated scene data in one self-contained HTML file, with an optional Node, Supabase and Stripe server mode for credit-based hosting.",
     ],
     flow: {
@@ -1048,7 +1048,7 @@ export const projects: Project[] = [
     approach: [
       "Both voice APIs deliver transcripts before audio, so the browser aligns upcoming phonemes against 16 frequency bands every 5 ms instead of guessing from raw sound alone.",
       "Photo-to-head fitting runs Google's 729-point landmark model inside a Web Worker using LiteRT.js so photos never leave the browser and the head keeps talking while fitting.",
-      "Face sliders, direct mesh pulling and sculpted hair all derive from GNM's statistical face space, keeping edits grounded in real facial geometry.",
+      "Starter heads, face sliders and direct mesh pulling derive from GNM's statistical face space, while each hair lock is clay swept along a scalp curve and anchored to the nearest skin points.",
     ],
     flow: {
       title: "From live voice to moving clay",
@@ -1086,7 +1086,7 @@ export const projects: Project[] = [
         problem:
           "Uploading personal photos to a server raises privacy issues, and landmark inference on the main thread stalls 3D rendering.",
         solution:
-          "A Web Worker loads Google's landmark model (about 45 MB on first use) to extract 729 points per photo, then least squares solves for one head across all photos as a blend of 25 GNM shape components alongside camera, pose and expression.",
+          "A Web Worker handles photo fitting (loading about 45 MB on first use, most of it Google's landmark model) to extract 729 points per photo, then least squares solves for one head across all photos as a blend of 25 GNM shape components alongside camera, pose and expression.",
         result:
           "On 100 synthetic people, average surface error dropped from 3.4 mm for the base clay head to 2.3 mm from one front photo and 1.9 mm from five photos.",
       },
@@ -1099,11 +1099,11 @@ export const projects: Project[] = [
       },
     ],
     outcome:
-      "Version 0.2.0 is released on GitHub under the MIT licence (the GNM head model is Apache 2.0), with a one-minute preview film showing an unscripted Gemini Live conversation and offline pages for expressions, lip sync and moods that need no API key.",
+      "Version 0.2.0 is released on GitHub under the MIT licence (the GNM head model is Apache 2.0), with a one-minute preview film showing an unscripted Gemini Live conversation and pages for expressions, lip sync and moods that need no API key; main adds browser photo-to-head fitting.",
     limits: [
       "English only, and single-word mood rules can be fooled by irony or broader context.",
       "Photos recover face shape only; hair, eyebrows and colours are chosen manually, and the millimetre figures come from synthetic faces rather than real photographs.",
-      "Audio plays 0.15 s late so lips and sound meet, extreme slider combinations can let teeth or eyeballs touch skin, and long sessions were tested mainly in Chrome on one Mac.",
+      "Audio plays 0.15 s late so lips and sound meet, extreme slider combinations can let teeth or eyeballs touch skin, and it was tested only in Chrome on one Mac (except photos, which also work in Firefox and Safari's engine); very long sessions and other browsers are untested.",
     ],
     gallery: [
       {
@@ -1180,7 +1180,7 @@ export const projects: Project[] = [
         problem:
           "CI scenarios need test-account credentials and real device diagnostics without leaking secrets into YAML files or run reports.",
         solution:
-          "Variables using {secret_env: NAME} resolve at runtime and pass through a redactor before events and reports are written, while Android and iOS runners use fresh clones or simulators on non-overlapping port ranges and verify teardown.",
+          "Variables using {secret_env: NAME} resolve at runtime and pass through a redactor before events and reports are written, while Android runners keep SDK emulators and Simee clones on separate console port ranges (5554 to 5616 and 5618 to 5680), iOS runs boot and delete a fresh simulator per run, and teardown is verified.",
       },
     ],
     outcome:
