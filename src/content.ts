@@ -870,8 +870,8 @@ export const projects: Project[] = [
       "Teamstead lets employees check leave balances, submit or cancel leave and open payslips from Claude or ChatGPT, while HR manages staff, holidays, imports and approvals in a browser admin site. Claude and ChatGPT render balances, forms, payslips and pending approvals as interactive cards with buttons using A2UI, while other MCP clients receive plain text. Everything runs as one Rust binary backed by PostgreSQL 16, under the GNU AGPL-3.0-only licence.",
     approach: [
       "One static Rust binary serves HTTP routes, the stateless Streamable HTTP MCP endpoint, the OAuth 2.1 server, Google Directory reconciliation and database migrations.",
-      "Security invariants live in PostgreSQL as well as application code: the app role can only read and insert into the audit log, and leave mutations take row locks.",
-      "A frozen Python reference service defines the baseline, and four recorded replay suites plus the MCP conformance suite verify behaviour on every change.",
+      "Security invariants live in PostgreSQL as well as application code: the app role can only read and insert into the audit log, and leave mutations take transactional row locks.",
+      "The original Python service is kept frozen as the initial lift baseline. Four recorded replay suites (main server, dev mode, production settings and jobs) plus the official MCP conformance suite run in CI, while a drift check compares Rust against the Python baseline and requires every behaviour difference to be explicitly approved under an ADR.",
     ],
     flow: {
       title: "From chat request to HR record",
@@ -896,20 +896,20 @@ export const projects: Project[] = [
     ],
     challenges: [
       {
-        title: "Porting a whole service without changing wire behaviour",
+        title: "Porting from Python without silent behaviour drift",
         problem:
-          "MCP tool errors are read by language models, and OAuth and chat clients expect exact status codes, headers and schemas.",
+          "MCP tool errors are read by language models, and OAuth and chat clients expect stable status codes, headers and payloads even as the Rust service evolves beyond the initial port.",
         solution:
-          "The Rust port keeps the same routes, schemas, environment variables and database as the frozen Python reference, and runs four recorded replay suites plus the official MCP conformance suite in CI.",
+          "Rust started by matching the frozen Python reference (three Alembic migrations) across four recorded replay suites, then evolved through intentional Rust-only SQL migrations (through revision 0011 in v0.3.0, adding balance invariants, preview quotes, identity tracking, request history, import reviews, audit batching and OAuth code families) and owner-approved behaviour changes tracked by ADR in rust/approved-changes.txt. Every change runs the four replay suites and the official MCP conformance suite in CI, with drift checks available against the frozen Python baseline.",
         result:
-          "Ships as one static musl binary built with rustls and aws-lc-rs with no OpenSSL, compatible with existing sessions and tokens.",
+          "Ships as one static musl binary built with rustls and aws-lc-rs with no OpenSSL, keeping existing Claude and ChatGPT connections valid across upgrades.",
       },
       {
         title: "Preventing double approvals and replayed logins",
         problem:
           "Concurrent manager actions can deduct a leave balance twice, and replayed OAuth codes or refresh tokens expose employee data.",
         solution:
-          "Leave changes take 13 SELECT ... FOR UPDATE row locks in Postgres, and each login tracks a token family so reusing a refresh token or repeating a valid code exchange revokes the whole family.",
+          "Leave mutations run inside PostgreSQL transactions using row-level SELECT ... FOR UPDATE locks on the affected leave previews, requests and balances, preventing overlapping holds or double deductions. Each OAuth login tracks a token family so reusing a refresh token, or repeating a verified authorization code exchange (added in v0.3.0), revokes the whole family.",
       },
       {
         title: "Keeping sensitive documents and edits safe",
@@ -920,11 +920,11 @@ export const projects: Project[] = [
       },
     ],
     outcome:
-      "Version 0.2.0 is released with multi-arch Linux container images (amd64 and arm64) under GNU AGPL-3.0-only, with eleven MCP tools (four writes) and guides for both free self-hosted trials and production Docker Compose deployments.",
+      "Version 0.3.0 is the current release (following v0.2.0, which introduced interactive chat cards and the redesigned consent page), adding optional company branding on pages and emails, clearer notification emails, HR alerts for Directory sync failures and OAuth authorization-code token-family revocation. It ships multi-arch Linux container images (amd64 and arm64) under GNU AGPL-3.0-only, with eleven MCP tools (four writes) and guides for both free self-hosted trials and production Docker Compose deployments.",
     limits: [
       "Tested with synthetic employee data only; not yet used with real employee data.",
       "Google Directory sync has been tested only against stub endpoints, not a real Google Directory.",
-      "Chat cards were tested in Claude and ChatGPT on the web, not on a phone, and button presses in ChatGPT take about 5 to 8 seconds.",
+      "Chat cards and Google sign-in were tested in Claude and ChatGPT on the web in v0.2.0 (not on a phone, with ChatGPT button presses taking about 5 to 8 seconds); v0.3.0 card style updates and Google sign-in have not been re-tested in the live chat apps.",
     ],
     gallery: [],
   },
