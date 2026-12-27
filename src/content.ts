@@ -871,7 +871,7 @@ export const projects: Project[] = [
     approach: [
       "One static Rust binary serves HTTP routes, the stateless Streamable HTTP MCP endpoint, the OAuth 2.1 server, Google Directory reconciliation and database migrations.",
       "Security invariants live in PostgreSQL as well as application code: the app role can only read and insert into the audit log, and leave mutations take transactional row locks.",
-      "The original Python service is kept frozen as the initial lift baseline. Four recorded replay suites (main server, dev mode, production settings and jobs) plus the official MCP conformance suite run in CI, while a drift check compares Rust against the Python baseline and requires every behaviour difference to be explicitly approved under an ADR.",
+      "The original Python service is kept frozen as the initial lift baseline. Four recorded replay suites (main server, dev mode, production settings and jobs) plus the official MCP conformance suite run in CI on every change. A manual drift check confirms Rust matches every recording while Python differs on the exact set of ADR-linked case IDs in rust/approved-changes.txt; because it checks case IDs rather than diffs, recording updates still rely on human review of actual effects against their ADRs.",
     ],
     flow: {
       title: "From chat request to HR record",
@@ -900,16 +900,16 @@ export const projects: Project[] = [
         problem:
           "MCP tool errors are read by language models, and OAuth and chat clients expect stable status codes, headers and payloads even as the Rust service evolves beyond the initial port.",
         solution:
-          "Rust started by matching the frozen Python reference (three Alembic migrations) across four recorded replay suites, then evolved through intentional Rust-only SQL migrations (through revision 0011 in v0.3.0, adding balance invariants, preview quotes, identity tracking, request history, import reviews, audit batching and OAuth code families) and owner-approved behaviour changes tracked by ADR in rust/approved-changes.txt. Every change runs the four replay suites and the official MCP conformance suite in CI, with drift checks available against the frozen Python baseline.",
+          "Rust started by matching the frozen Python reference (three Alembic migrations) across four recorded replay suites, then evolved through intentional Rust-only SQL migrations (through revision 0011 in v0.3.0, adding balance invariants, preview quotes, identity tracking, request history, import reviews, audit batching and OAuth code families) and owner-approved recording updates mapped by case ID and ADR in rust/approved-changes.txt. Every change runs the four replay suites and the official MCP conformance suite in CI, with manual drift checks available against the frozen Python baseline.",
         result:
           "Ships as one static musl binary built with rustls and aws-lc-rs with no OpenSSL, keeping existing Claude and ChatGPT connections valid across upgrades.",
       },
       {
         title: "Preventing double approvals and replayed logins",
         problem:
-          "Concurrent manager actions can deduct a leave balance twice, and replayed OAuth codes or refresh tokens expose employee data.",
+          "Concurrent submissions or manager actions can reserve overlapping leave or deduct a balance twice, and replayed OAuth codes or refresh tokens expose employee data.",
         solution:
-          "Leave mutations run inside PostgreSQL transactions using row-level SELECT ... FOR UPDATE locks on the affected leave previews, requests and balances, preventing overlapping holds or double deductions. Each OAuth login tracks a token family so reusing a refresh token, or repeating a verified authorization code exchange (added in v0.3.0), revokes the whole family.",
+          "Multi-step leave writes run inside PostgreSQL transactions that first lock the employee row with SELECT ... FOR NO KEY UPDATE, serializing concurrent submissions and decisions for the same employee (including across leave types) while leaving other employees and foreign-key checks unblocked; each operation then locks only the preview, request or balance rows it needs with FOR UPDATE in fixed order. Each OAuth login tracks a token family so reusing a refresh token, or repeating a verified authorization code exchange (added in v0.3.0), revokes the whole family.",
       },
       {
         title: "Keeping sensitive documents and edits safe",
